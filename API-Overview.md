@@ -5,6 +5,15 @@
   - [ユーザ登録時のフォーマット](#ユーザ登録時のフォーマット)
   - [時刻表現](#時刻表現)
 - [実装済みのAPI](#実装済みのapi)
+  - 認証不要
+      - [/api](#api)
+      - [[POST] /api/signup](#post-apisignup)
+      - [[POST] /api/login](#post-apilogin)
+  - 要認証
+      - [/api/test](#apitest)
+      - [/api/users](#apiusers)
+      - [[GET] /api/user](#get-apiuser)
+      - [[GET] /api/finduser](#get-apifinduser)
   <br>
 
 ## 基礎
