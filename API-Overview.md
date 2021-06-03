@@ -13,6 +13,7 @@
       - [/api/test](#apitest)
       - [/api/users](#apiusers)
       - [[GET] /api/user](#get-apiuser)
+      - [[GET] /api/user/{nameId}](#get-apiusernameid)
       - [[GET] /api/finduser](#get-apifinduser)
   <br>
 
@@ -131,6 +132,28 @@
 | -------- | ---------- |
 | nameid   | ログイン用ID |
 | id | 内部ID (Int) |
+#### RESPONSE JSON
+| KEY       | 説明       |
+| --------- | ---------- |
+| userId    | 内部ID (Int) |
+| nameId    | ログイン用ID |
+| name      | 表示名 |
+| createdAt | 作成日時 |
+| updatedAt | 更新日時 |
+#### RESPONSE CODE
+| CODE | 説明       |
+| ---- | ---------- |
+| 200  | OK |
+| 400  | フォーマットが不正 |
+| 404  | 一致するユーザが無い |
+<br>
+
+### [GET] /api/user/{nameid}
+- ログイン用IDでユーザを取得します
+| KEY      | 説明       |
+| -------- | ---------- |
+| nameid   | ログイン用ID |  
+
 #### RESPONSE JSON
 | KEY       | 説明       |
 | --------- | ---------- |
