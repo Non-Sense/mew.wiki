@@ -14,7 +14,7 @@
       - [/api/users](#apiusers)
       - [[GET] /api/user](#get-apiuser)
       - [[GET] /api/user/{nameId}](#get-apiusernameid)
-      - [[GET] /api/finduser](#get-apifinduser)
+      - [[GET] /api/user/find](#get-apiuserfind)
   <br>
 
 ## 基礎
@@ -171,7 +171,7 @@
 | 404  | 一致するユーザが無い |
 <br>
 
-### [GET] /api/finduser
+### [GET] /api/user/find
 - 表示名でユーザを検索します  
   - 一部でも一致するとヒットになります
 #### GET PARAM
