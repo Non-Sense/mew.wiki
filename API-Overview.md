@@ -10,9 +10,7 @@
       - [[POST] /api/signup](#post-apisignup)
       - [[POST] /api/login](#post-apilogin)
   - 要認証
-      - [/api/test](#apitest)
     - User
-      - [/api/users [TEST]](#apiusers-test)
       - [[GET] /api/user](#get-apiuser)
       - [[GET] /api/user/{nameId}](#get-apiusernameid)
       - [[GET] /api/user/find](#get-apiuserfind)
@@ -21,6 +19,10 @@
       - [[GET] /api/book](#get-apibook)
       - [[GET] /api/book/{id}](#get-apibookid)
       - [[GET] /api/book/find](#get-apibookfind)
+    - Test
+      - [/api/test](#apitest)
+      - [/api/users [TEST]](#apiusers-test)
+      - [/api/books [TEST]](#apibooks-test)
   <br>
 
 ## 基礎
@@ -65,9 +67,7 @@
     - [[POST] /api/signup](#post-apisignup)
     - [[POST] /api/login](#post-apilogin)
 - 要認証
-    - [/api/test](#apitest)
   - User
-    - [/api/users [TEST]](#apiusers-test)
     - [[GET] /api/user](#get-apiuser)
     - [[GET] /api/user/{nameId}](#get-apiusernameid)
     - [[GET] /api/user/find](#get-apiuserfind)
@@ -76,6 +76,10 @@
     - [[GET] /api/book](#get-apibook)
     - [[GET] /api/book/{id}](#get-apibookid)
     - [[GET] /api/book/find](#get-apibookfind)
+  - Test
+    - [/api/test](#apitest)
+    - [/api/users [TEST]](#apiusers-test)
+    - [/api/books [TEST]](#apibooks-test)
 
 ## /api
 テスト用です  
@@ -121,21 +125,9 @@
 | 401  | IDかパスワードが違う |
 <br>
 
-## /api/test
-テスト用です  
-認証が必要なので`X-AUTH-TOKEN`がセットできているとか,トークンが生きているとか確認できます  
-認証できていれば`valid`を返します  
-できていなければ403  
-(そのうち消す)  
-<br>
 
-# User
 
-## /api/users [TEST]
-テスト用です  
-ユーザ一覧を取得します(最大300件)  
-(そのうち消す)  
-<br>
+# User  
 
 ## [GET] /api/user
 - パラメータが一致するユーザの情報を取得します  
@@ -208,6 +200,7 @@
 | 200  | OK |
 | 400  | フォーマットが不正 |
 | 404  | ヒット件数=0 |
+<br>
 
 # Book  
 ## [POST] /api/book
@@ -225,6 +218,7 @@
 | ---- | ---------- |
 | 200  | OK |
 | 400  | フォーマットが不正 |  
+<br>
 
 ## [GET] /api/book
 GETパラメータを指定しない場合、自ユーザの単語帳を取得します  
@@ -251,6 +245,7 @@ GETパラメータで指定したユーザの単語帳を取得します
 | 200  | OK |
 | 400  | フォーマットが不正 |
 | 404  | 存在しない |
+<br>
 
 ## [GET] /api/book/{id}
 指定した内部IDの単語帳を取得します  
@@ -272,6 +267,7 @@ GETパラメータで指定したユーザの単語帳を取得します
 | 200  | OK |
 | 400  | フォーマットが不正 |
 | 404  | 存在しない |
+<br>
 
 ## [GET] /api/book/find
 単語帳をタイトルで検索します
@@ -296,3 +292,20 @@ GETパラメータで指定したユーザの単語帳を取得します
 | 200  | OK |
 | 400  | フォーマットが不正 |
 | 404  | 存在しない |
+<br>
+
+
+## /api/test
+テスト用です  
+認証が必要なので`X-AUTH-TOKEN`がセットできているとか,トークンが生きているとか確認できます  
+認証できていれば`valid`を返します  
+できていなければ403  
+(そのうち消す)  
+## /api/users [TEST]
+テスト用です  
+ユーザ一覧を取得します(最大300件)  
+(そのうち消す)  
+## /api/books [TEST]
+テスト用です  
+公開状態関わらず単語帳一覧を取得します(最大300件)  
+(そのうち消す)  
