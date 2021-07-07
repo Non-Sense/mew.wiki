@@ -11,10 +11,16 @@
       - [[POST] /api/login](#post-apilogin)
   - 要認証
       - [/api/test](#apitest)
-      - [/api/users](#apiusers)
+    - User
+      - [/api/users [TEST]](#apiusers-test)
       - [[GET] /api/user](#get-apiuser)
       - [[GET] /api/user/{nameId}](#get-apiusernameid)
       - [[GET] /api/user/find](#get-apiuserfind)
+    - Book
+      - [[POST] /api/book](#post-apibook)
+      - [[GET] /api/book](#get-apibook)
+      - [[GET] /api/book/{id}](#get-apibookid)
+      - [[GET] /api/book/find](#get-apibookfind)
   <br>
 
 ## 基礎
@@ -60,26 +66,32 @@
     - [[POST] /api/login](#post-apilogin)
 - 要認証
     - [/api/test](#apitest)
-    - [/api/users](#apiusers)
+  - User
+    - [/api/users [TEST]](#apiusers-test)
     - [[GET] /api/user](#get-apiuser)
-    - [[GET] /api/finduser](#get-apifinduser)
+    - [[GET] /api/user/{nameId}](#get-apiusernameid)
+    - [[GET] /api/user/find](#get-apiuserfind)
+  - Book
+    - [[POST] /api/book](#post-apibook)
+    - [[GET] /api/book](#get-apibook)
+    - [[GET] /api/book/{id}](#get-apibookid)
+    - [[GET] /api/book/find](#get-apibookfind)
 
-
-### /api
+## /api
 テスト用です  
 サーバが生きてるかどうかの確認ができるくらいの用途  
 常に`Hello`を返します  
 (そのうち消す)  
 <br>
 
-### [POST] /api/signup
+## [POST] /api/signup
 - ユーザ登録します
 #### POST JSON
-| KEY      | 説明       |
-| -------- | ---------- |
-| nameId   | ログイン用ID |
-| name     | 表示名     |
-| password | パスワード |
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| nameId   | ログイン用ID | String |
+| name     | 表示名     | String |
+| password | パスワード | String |
 #### RESPONSE JSON
 - 無し
 #### RESPONSE CODE
@@ -90,14 +102,14 @@
 | 409  | nameIdが重複している |  
 <br>  
 
-### [POST] /api/login
+## [POST] /api/login
 - ログインします
     - 成功時はレスポンスヘッダの`X-AUTH-TOKEN`にトークンがセットされています
 #### POST JSON
-| KEY      | 説明       |
-| -------- | ---------- |
-| nameId   | ログイン用ID |
-| password | パスワード |
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| nameId   | ログイン用ID | String |
+| password | パスワード | String |
 
 #### RESPONSE JSON
 - 無し
@@ -109,7 +121,7 @@
 | 401  | IDかパスワードが違う |
 <br>
 
-### /api/test
+## /api/test
 テスト用です  
 認証が必要なので`X-AUTH-TOKEN`がセットできているとか,トークンが生きているとか確認できます  
 認証できていれば`valid`を返します  
@@ -117,29 +129,31 @@
 (そのうち消す)  
 <br>
 
-### /api/users
+# User
+
+## /api/users [TEST]
 テスト用です  
 ユーザ一覧を取得します(最大300件)  
 (そのうち消す)  
 <br>
 
-### [GET] /api/user
+## [GET] /api/user
 - パラメータが一致するユーザの情報を取得します  
   - パラメータはどちらか一方を指定してください  
   - 両方指定された場合は`nameid`が優先されます
 #### GET PARAM
-| KEY      | 説明       |
-| -------- | ---------- |
-| nameid   | ログイン用ID |
-| id | 内部ID (Int) |
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| nameid   | ログイン用ID | String |
+| id | 内部ID |  Int |
 #### RESPONSE JSON
-| KEY       | 説明       |
-| --------- | ---------- |
-| userId    | 内部ID (Int) |
-| nameId    | ログイン用ID |
-| name      | 表示名 |
-| createdAt | 作成日時 |
-| updatedAt | 更新日時 |
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| userId    | 内部ID | Int |
+| nameId    | ログイン用ID | String |
+| name      | 表示名 | String |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
 #### RESPONSE CODE
 | CODE | 説明       |
 | ---- | ---------- |
@@ -148,21 +162,21 @@
 | 404  | 一致するユーザが無い |
 <br>
 
-### [GET] /api/user/{nameid}
+## [GET] /api/user/{nameid}
 - ログイン用IDでユーザを取得します  
 
-| KEY      | 説明       |
-| -------- | ---------- |
-| nameid   | ログイン用ID |  
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| nameid   | ログイン用ID | String |
 
 #### RESPONSE JSON
-| KEY       | 説明       |
-| --------- | ---------- |
-| userId    | 内部ID (Int) |
-| nameId    | ログイン用ID |
-| name      | 表示名 |
-| createdAt | 作成日時 |
-| updatedAt | 更新日時 |
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| userId    | 内部ID | Int |
+| nameId    | ログイン用ID | String |
+| name      | 表示名 | String |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
 #### RESPONSE CODE
 | CODE | 説明       |
 | ---- | ---------- |
@@ -171,26 +185,114 @@
 | 404  | 一致するユーザが無い |
 <br>
 
-### [GET] /api/user/find
+## [GET] /api/user/find
 - 表示名でユーザを検索します  
   - 一部でも一致するとヒットになります
 #### GET PARAM
-| KEY      | 説明       |
-| -------- | ---------- |
-| name   | 検索する表示名 |  
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| name   | 検索する表示名 | String | 
 #### RESPONSE JSON
 - 下記JSONの配列が返ります  
 
-| KEY       | 説明       |
-| --------- | ---------- |
-| userId    | 内部ID (Int) |
-| nameId    | ログイン用ID |
-| name      | 表示名 |
-| createdAt | 作成日時 |
-| updatedAt | 更新日時 |
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| userId    | 内部ID | Int |
+| nameId    | ログイン用ID | String |
+| name      | 表示名 | String |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
 #### RESPONSE CODE
 | CODE | 説明       |
 | ---- | ---------- |
 | 200  | OK |
 | 400  | フォーマットが不正 |
 | 404  | ヒット件数=0 |
+
+# Book  
+## [POST] /api/book
+単語帳を新規登録します  
+同一タイトルは許容されます(変えたほうがいい?)  
+#### POST JSON
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- | 
+| titile   | タイトル | String |
+| public   | 公開する   | String |
+#### RESPONSE JSON
+- 無し
+#### RESPONSE CODE
+| CODE | 説明       |
+| ---- | ---------- |
+| 200  | OK |
+| 400  | フォーマットが不正 |  
+
+## [GET] /api/book
+GETパラメータを指定しない場合、自ユーザの単語帳を取得します  
+GETパラメータで指定したユーザの単語帳を取得します  
+他ユーザを取得するとき、公開状態の単語帳のみ取得されます
+#### GET PARAM
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| userid   | ユーザID | String |
+#### RESPONSE JSON
+- 下記JSONの配列が返ります  
+
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| bookId    | 内部ID | Int |
+| userId    | 作成者ID | Int |
+| title    | タイトル | String |
+| public    | 公開状態 | Boolen |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
+#### RESPONSE CODE
+| CODE | 説明       |
+| ---- | ---------- |
+| 200  | OK |
+| 400  | フォーマットが不正 |
+| 404  | 存在しない |
+
+## [GET] /api/book/{id}
+指定した内部IDの単語帳を取得します  
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| id   | 単語帳内部ID | Int |
+#### RESPONSE JSON
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| bookId    | 内部ID | Int |
+| userId    | 作成者ID | Int |
+| title    | タイトル | String |
+| public    | 公開状態 | Boolen |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
+#### RESPONSE CODE
+| CODE | 説明       |
+| ---- | ---------- |
+| 200  | OK |
+| 400  | フォーマットが不正 |
+| 404  | 存在しない |
+
+## [GET] /api/book/find
+単語帳をタイトルで検索します
+#### GET PARAM
+| KEY      | 説明       | 型 |
+| -------- | ---------- | --- |
+| title   | 検索するタイトル | String |
+#### RESPONSE JSON
+- 下記JSONの配列が返ります  
+
+| KEY       | 説明       | 型 |
+| --------- | ---------- | --- |
+| bookId    | 内部ID | Int |
+| userId    | 作成者ID | Int |
+| title    | タイトル | String |
+| public    | 公開状態 | Boolen |
+| createdAt | 作成日時 | 時刻:String |
+| updatedAt | 更新日時 | 時刻:String |
+#### RESPONSE CODE
+| CODE | 説明       |
+| ---- | ---------- |
+| 200  | OK |
+| 400  | フォーマットが不正 |
+| 404  | 存在しない |
